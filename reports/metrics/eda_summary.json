@@ -1,0 +1,1407 @@
+{
+  "figures": {
+    "fig01_split_sizes.png": "Figure 1. Rows per official split (total 59,899). Source: cardiffnlp/tweeteval @ 4fbd22c.",
+    "fig02_label_distribution.png": "Figure 2. Class proportions per official split; segment labels give exact shares. Counts are in Table 'label_counts' of eda_summary.json.",
+    "fig03_length_ecdf.png": "Figure 3. Empirical cumulative distributions of tweet length. A curve further left means shorter tweets. Medians in legend; full quantiles in eda_summary.json.",
+    "fig04_words_by_sentiment.png": "Figure 4. Box = interquartile range, line = median, whiskers = 1.5 x IQR; outliers not drawn (min/max per group in eda_summary.json).",
+    "fig05_surface_features.png": "Figure 5. Percentage of tweets per split containing each feature. Exact values in the table above and in eda_summary.json ('surface_features').",
+    "fig06_top_terms_by_split.png": "Figure 6. Top 15 terms per split after the documented filters. Rates are relative to each split's counted (filtered) terms, so splits of different size are comparable.",
+    "fig07_distinctive_terms_train.png": "Figure 7. Weighted log-odds with informative Dirichlet prior (Monroe et al., 2008), each class vs the other two, terms with >= 20 occurrences in the class; shared x-axis. Train split only; val/test not used."
+  },
+  "provenance": {
+    "dataset": "tweeteval_sentiment",
+    "commit": "4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66",
+    "sha256": {
+      "mapping.txt": "c0572796fbe261d8ea5fd16c5061076fbba49bc69fc865d6abccaf60daacee24",
+      "train_text.txt": "368f01052ea6fd8ffc408a2a2e6ac9669e31542581a0396ef16591ea26eb98a6",
+      "train_labels.txt": "122bfb1732fb6995b0e5c5f726c0ba457c469c3b6e60513007ce5037f23e65d4",
+      "val_text.txt": "e5b021e6fc45064c260b09814b803d8f56cada519c4d952d72f43d48a350a964",
+      "val_labels.txt": "b4566926c72e2e4e2916c864def94e76c4cdde52446af2c7ba4fc2006e057e51",
+      "test_text.txt": "09a93a55c63fd93f97485ef7302889d7edb4091cd49733aa37da094f0bfa0675",
+      "test_labels.txt": "6afb4afe9374d1f983bcf9a7c79b108d0f37fdf020a83f30488309bed215db9d"
+    }
+  },
+  "structure": {
+    "columns": [
+      "rows",
+      "columns",
+      "missing_text",
+      "missing_label",
+      "empty_text",
+      "whitespace_only_text",
+      "unique_raw_texts",
+      "ends_with_whitespace"
+    ],
+    "index": [
+      "train",
+      "val",
+      "test"
+    ],
+    "data": [
+      [
+        45615,
+        "id, split, text, label, label_name",
+        0,
+        0,
+        0,
+        0,
+        45587,
+        45615
+      ],
+      [
+        2000,
+        "id, split, text, label, label_name",
+        0,
+        0,
+        0,
+        0,
+        2000,
+        2000
+      ],
+      [
+        12284,
+        "id, split, text, label, label_name",
+        0,
+        0,
+        0,
+        0,
+        12284,
+        12284
+      ]
+    ]
+  },
+  "split_sizes": {
+    "train": 45615,
+    "val": 2000,
+    "test": 12284
+  },
+  "split_share": {
+    "train": 0.7615,
+    "val": 0.0334,
+    "test": 0.2051
+  },
+  "label_counts": {
+    "columns": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "index": [
+      "train",
+      "val",
+      "test"
+    ],
+    "data": [
+      [
+        7093,
+        20673,
+        17849
+      ],
+      [
+        312,
+        869,
+        819
+      ],
+      [
+        3972,
+        5937,
+        2375
+      ]
+    ]
+  },
+  "label_proportions": {
+    "columns": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "index": [
+      "train",
+      "val",
+      "test"
+    ],
+    "data": [
+      [
+        0.1555,
+        0.4532,
+        0.3913
+      ],
+      [
+        0.156,
+        0.4345,
+        0.4095
+      ],
+      [
+        0.3233,
+        0.4833,
+        0.1933
+      ]
+    ]
+  },
+  "length_chars_collapsed_by_split": {
+    "columns": [
+      "count",
+      "mean",
+      "std",
+      "min",
+      "p05",
+      "p25",
+      "p50",
+      "p75",
+      "p95",
+      "max"
+    ],
+    "index": [
+      "train",
+      "val",
+      "test"
+    ],
+    "data": [
+      [
+        45615,
+        105.744,
+        25.601,
+        10,
+        57.0,
+        89.0,
+        112.0,
+        126.0,
+        140.0,
+        168
+      ],
+      [
+        2000,
+        106.438,
+        25.662,
+        28,
+        57.0,
+        90.0,
+        113.0,
+        127.0,
+        139.0,
+        149
+      ],
+      [
+        12284,
+        91.342,
+        29.974,
+        6,
+        38.0,
+        69.0,
+        95.0,
+        115.0,
+        135.0,
+        141
+      ]
+    ]
+  },
+  "share_over_140_chars": {
+    "train": {
+      "stored": 0.05658,
+      "collapsed": 0.02567
+    },
+    "val": {
+      "stored": 0.0565,
+      "collapsed": 0.0245
+    },
+    "test": {
+      "stored": 0.00024,
+      "collapsed": 0.00024
+    }
+  },
+  "length_modes": {
+    "train": {
+      "most_common_lengths": {
+        "113": 1458,
+        "115": 1230,
+        "116": 1162,
+        "114": 1135,
+        "140": 1044
+      },
+      "peak_length": 113,
+      "peak_share_ending_three_dots": 0.5158,
+      "peak_share_ending_ellipsis_char": 0.0
+    },
+    "val": {
+      "most_common_lengths": {
+        "113": 62,
+        "115": 54,
+        "117": 53,
+        "114": 46,
+        "137": 43
+      },
+      "peak_length": 113,
+      "peak_share_ending_three_dots": 0.5161,
+      "peak_share_ending_ellipsis_char": 0.0
+    },
+    "test": {
+      "most_common_lengths": {
+        "116": 561,
+        "115": 324,
+        "114": 231,
+        "112": 208,
+        "113": 207
+      },
+      "peak_length": 116,
+      "peak_share_ending_three_dots": 0.0374,
+      "peak_share_ending_ellipsis_char": 0.6774
+    }
+  },
+  "length_chars_by_split": {
+    "columns": [
+      "count",
+      "mean",
+      "std",
+      "min",
+      "p05",
+      "p25",
+      "p50",
+      "p75",
+      "p95",
+      "max"
+    ],
+    "index": [
+      "train",
+      "val",
+      "test"
+    ],
+    "data": [
+      [
+        45615,
+        106.933,
+        26.252,
+        10,
+        57.0,
+        89.0,
+        113.0,
+        128.0,
+        141.0,
+        200
+      ],
+      [
+        2000,
+        107.542,
+        26.202,
+        28,
+        57.0,
+        91.0,
+        113.0,
+        128.0,
+        141.0,
+        170
+      ],
+      [
+        12284,
+        91.348,
+        29.973,
+        6,
+        38.0,
+        69.0,
+        95.0,
+        115.0,
+        135.0,
+        141
+      ]
+    ]
+  },
+  "length_words_by_split": {
+    "columns": [
+      "count",
+      "mean",
+      "std",
+      "min",
+      "p05",
+      "p25",
+      "p50",
+      "p75",
+      "p95",
+      "max"
+    ],
+    "index": [
+      "train",
+      "val",
+      "test"
+    ],
+    "data": [
+      [
+        45615,
+        19.237,
+        4.936,
+        1,
+        11.0,
+        16.0,
+        20.0,
+        23.0,
+        27.0,
+        35
+      ],
+      [
+        2000,
+        19.444,
+        5.013,
+        4,
+        10.0,
+        16.0,
+        20.0,
+        23.0,
+        27.0,
+        31
+      ],
+      [
+        12284,
+        14.859,
+        5.565,
+        1,
+        6.0,
+        11.0,
+        15.0,
+        19.0,
+        24.0,
+        32
+      ]
+    ]
+  },
+  "length_words_by_split_label": {
+    "columns": [
+      "split",
+      "label_name",
+      "count",
+      "mean",
+      "std",
+      "min",
+      "p05",
+      "p25",
+      "p50",
+      "p75",
+      "p95",
+      "max"
+    ],
+    "index": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "data": [
+      [
+        "train",
+        "positive",
+        17849,
+        19.146,
+        4.972,
+        4,
+        10.0,
+        16.0,
+        19.0,
+        23.0,
+        27.0,
+        34
+      ],
+      [
+        "train",
+        "neutral",
+        20673,
+        18.98,
+        4.925,
+        1,
+        10.0,
+        16.0,
+        19.0,
+        23.0,
+        27.0,
+        33
+      ],
+      [
+        "train",
+        "negative",
+        7093,
+        20.219,
+        4.757,
+        4,
+        12.0,
+        17.0,
+        21.0,
+        24.0,
+        27.0,
+        35
+      ],
+      [
+        "val",
+        "neutral",
+        869,
+        19.217,
+        4.957,
+        4,
+        10.0,
+        16.0,
+        20.0,
+        23.0,
+        27.0,
+        31
+      ],
+      [
+        "val",
+        "positive",
+        819,
+        19.36,
+        5.066,
+        5,
+        10.0,
+        16.0,
+        20.0,
+        23.0,
+        27.0,
+        31
+      ],
+      [
+        "val",
+        "negative",
+        312,
+        20.298,
+        4.956,
+        7,
+        11.0,
+        17.0,
+        21.0,
+        24.0,
+        27.0,
+        31
+      ],
+      [
+        "test",
+        "neutral",
+        5937,
+        13.991,
+        5.405,
+        1,
+        5.0,
+        10.0,
+        14.0,
+        18.0,
+        23.0,
+        31
+      ],
+      [
+        "test",
+        "positive",
+        2375,
+        13.784,
+        5.648,
+        1,
+        5.0,
+        10.0,
+        13.0,
+        18.0,
+        23.0,
+        32
+      ],
+      [
+        "test",
+        "negative",
+        3972,
+        16.801,
+        5.241,
+        1,
+        7.0,
+        13.0,
+        17.0,
+        21.0,
+        24.0,
+        32
+      ]
+    ]
+  },
+  "surface_features": {
+    "columns": [
+      "train",
+      "val",
+      "test"
+    ],
+    "index": [
+      "literal \\uXXXX escape",
+      "user_placeholder (@user)",
+      "other @mention",
+      "url",
+      "hashtag",
+      "html_entity",
+      "exclamation_mark",
+      "question_mark",
+      "all_caps_word (3+ letters)",
+      "emoji",
+      "non_ascii_char",
+      "ends_with_three_dots (...)",
+      "ends_with_ellipsis_char (…)",
+      "wrapped_in_double_quotes"
+    ],
+    "data": [
+      [
+        0.11205,
+        0.103,
+        0.0
+      ],
+      [
+        0.28844,
+        0.305,
+        0.39466
+      ],
+      [
+        0.00787,
+        0.009,
+        0.02214
+      ],
+      [
+        0.00193,
+        0.0015,
+        0.03061
+      ],
+      [
+        0.18691,
+        0.176,
+        0.39279
+      ],
+      [
+        0.04216,
+        0.044,
+        0.00081
+      ],
+      [
+        0.20596,
+        0.218,
+        0.12659
+      ],
+      [
+        0.12191,
+        0.1205,
+        0.1125
+      ],
+      [
+        0.22148,
+        0.2165,
+        0.20221
+      ],
+      [
+        0.0,
+        0.0,
+        0.06586
+      ],
+      [
+        0.0,
+        0.0,
+        0.2119
+      ],
+      [
+        0.10144,
+        0.092,
+        0.03199
+      ],
+      [
+        0.0,
+        0.0,
+        0.10469
+      ],
+      [
+        0.13921,
+        0.13,
+        0.00155
+      ]
+    ]
+  },
+  "literal_escape_counts": {
+    "columns": [
+      "train",
+      "val",
+      "test",
+      "decodes_to"
+    ],
+    "index": [
+      "\\u002c",
+      "\\u2019"
+    ],
+    "data": [
+      [
+        4664,
+        179,
+        0,
+        ","
+      ],
+      [
+        4408,
+        181,
+        0,
+        "’"
+      ]
+    ]
+  },
+  "vocabulary": {
+    "columns": [
+      "tokens",
+      "types",
+      "type_token_ratio",
+      "hapax_types",
+      "oov_types_vs_train",
+      "oov_token_rate_vs_train"
+    ],
+    "index": [
+      "train",
+      "val",
+      "test"
+    ],
+    "data": [
+      [
+        889002,
+        46853,
+        0.0527,
+        26490,
+        0,
+        0.0
+      ],
+      [
+        39368,
+        7463,
+        0.18957,
+        4567,
+        1150,
+        0.02982
+      ],
+      [
+        184725,
+        22550,
+        0.12207,
+        13215,
+        10338,
+        0.09986
+      ]
+    ]
+  },
+  "top_terms": {
+    "train": [
+      {
+        "term": "tomorrow",
+        "count": 7255,
+        "per_10k": 149.876
+      },
+      {
+        "term": "u002c",
+        "count": 4468,
+        "per_10k": 92.301
+      },
+      {
+        "term": "just",
+        "count": 3932,
+        "per_10k": 81.228
+      },
+      {
+        "term": "day",
+        "count": 3847,
+        "per_10k": 79.472
+      },
+      {
+        "term": "going",
+        "count": 3029,
+        "per_10k": 62.574
+      },
+      {
+        "term": "night",
+        "count": 2969,
+        "per_10k": 61.334
+      },
+      {
+        "term": "friday",
+        "count": 2705,
+        "per_10k": 55.881
+      },
+      {
+        "term": "1st",
+        "count": 2656,
+        "per_10k": 54.868
+      },
+      {
+        "term": "sunday",
+        "count": 2574,
+        "per_10k": 53.174
+      },
+      {
+        "term": "like",
+        "count": 2494,
+        "per_10k": 51.522
+      },
+      {
+        "term": "time",
+        "count": 2442,
+        "per_10k": 50.448
+      },
+      {
+        "term": "i'm",
+        "count": 2220,
+        "per_10k": 45.861
+      },
+      {
+        "term": "saturday",
+        "count": 2129,
+        "per_10k": 43.982
+      },
+      {
+        "term": "2nd",
+        "count": 1909,
+        "per_10k": 39.437
+      },
+      {
+        "term": "it's",
+        "count": 1879,
+        "per_10k": 38.817
+      }
+    ],
+    "val": [
+      {
+        "term": "tomorrow",
+        "count": 346,
+        "per_10k": 162.472
+      },
+      {
+        "term": "u002c",
+        "count": 169,
+        "per_10k": 79.358
+      },
+      {
+        "term": "just",
+        "count": 161,
+        "per_10k": 75.601
+      },
+      {
+        "term": "day",
+        "count": 148,
+        "per_10k": 69.497
+      },
+      {
+        "term": "going",
+        "count": 138,
+        "per_10k": 64.801
+      },
+      {
+        "term": "1st",
+        "count": 125,
+        "per_10k": 58.696
+      },
+      {
+        "term": "i'm",
+        "count": 124,
+        "per_10k": 58.227
+      },
+      {
+        "term": "night",
+        "count": 124,
+        "per_10k": 58.227
+      },
+      {
+        "term": "friday",
+        "count": 123,
+        "per_10k": 57.757
+      },
+      {
+        "term": "like",
+        "count": 122,
+        "per_10k": 57.288
+      },
+      {
+        "term": "sunday",
+        "count": 112,
+        "per_10k": 52.592
+      },
+      {
+        "term": "time",
+        "count": 98,
+        "per_10k": 46.018
+      },
+      {
+        "term": "2nd",
+        "count": 87,
+        "per_10k": 40.853
+      },
+      {
+        "term": "saturday",
+        "count": 86,
+        "per_10k": 40.383
+      },
+      {
+        "term": "new",
+        "count": 83,
+        "per_10k": 38.974
+      }
+    ],
+    "test": [
+      {
+        "term": "trump",
+        "count": 941,
+        "per_10k": 89.401
+      },
+      {
+        "term": "just",
+        "count": 504,
+        "per_10k": 47.883
+      },
+      {
+        "term": "like",
+        "count": 496,
+        "per_10k": 47.123
+      },
+      {
+        "term": "people",
+        "count": 363,
+        "per_10k": 34.487
+      },
+      {
+        "term": "it's",
+        "count": 329,
+        "per_10k": 31.257
+      },
+      {
+        "term": "don't",
+        "count": 326,
+        "per_10k": 30.972
+      },
+      {
+        "term": "new",
+        "count": 308,
+        "per_10k": 29.262
+      },
+      {
+        "term": "i'm",
+        "count": 307,
+        "per_10k": 29.167
+      },
+      {
+        "term": "white",
+        "count": 265,
+        "per_10k": 25.177
+      },
+      {
+        "term": "right",
+        "count": 259,
+        "per_10k": 24.607
+      },
+      {
+        "term": "obama",
+        "count": 243,
+        "per_10k": 23.087
+      },
+      {
+        "term": "know",
+        "count": 232,
+        "per_10k": 22.041
+      },
+      {
+        "term": "time",
+        "count": 230,
+        "per_10k": 21.851
+      },
+      {
+        "term": "vote",
+        "count": 224,
+        "per_10k": 21.281
+      },
+      {
+        "term": "kim",
+        "count": 223,
+        "per_10k": 21.186
+      }
+    ]
+  },
+  "top15_terms_shared_with_train": {
+    "val": 14,
+    "test": 5
+  },
+  "distinctive_terms_train": [
+    {
+      "class": "negative",
+      "term": "fuck",
+      "count": 171,
+      "z": 9.548
+    },
+    {
+      "class": "negative",
+      "term": "u2019t",
+      "count": 338,
+      "z": 8.954
+    },
+    {
+      "class": "negative",
+      "term": "shit",
+      "count": 198,
+      "z": 8.399
+    },
+    {
+      "class": "negative",
+      "term": "worst",
+      "count": 104,
+      "z": 8.099
+    },
+    {
+      "class": "negative",
+      "term": "muslims",
+      "count": 168,
+      "z": 7.216
+    },
+    {
+      "class": "negative",
+      "term": "hate",
+      "count": 111,
+      "z": 7.064
+    },
+    {
+      "class": "negative",
+      "term": "sad",
+      "count": 111,
+      "z": 6.94
+    },
+    {
+      "class": "negative",
+      "term": "fucking",
+      "count": 105,
+      "z": 6.778
+    },
+    {
+      "class": "negative",
+      "term": "stupid",
+      "count": 65,
+      "z": 6.488
+    },
+    {
+      "class": "negative",
+      "term": "don't",
+      "count": 346,
+      "z": 6.345
+    },
+    {
+      "class": "negative",
+      "term": "ira",
+      "count": 115,
+      "z": 6.325
+    },
+    {
+      "class": "negative",
+      "term": "haram",
+      "count": 103,
+      "z": 6.302
+    },
+    {
+      "class": "neutral",
+      "term": "sox",
+      "count": 353,
+      "z": 6.396
+    },
+    {
+      "class": "neutral",
+      "term": "gucci",
+      "count": 210,
+      "z": 5.956
+    },
+    {
+      "class": "neutral",
+      "term": "madrid",
+      "count": 212,
+      "z": 5.686
+    },
+    {
+      "class": "neutral",
+      "term": "white",
+      "count": 362,
+      "z": 5.504
+    },
+    {
+      "class": "neutral",
+      "term": "kasich",
+      "count": 146,
+      "z": 4.399
+    },
+    {
+      "class": "neutral",
+      "term": "john",
+      "count": 407,
+      "z": 4.157
+    },
+    {
+      "class": "neutral",
+      "term": "oliseh",
+      "count": 107,
+      "z": 4.142
+    },
+    {
+      "class": "neutral",
+      "term": "u002c",
+      "count": 2245,
+      "z": 4.039
+    },
+    {
+      "class": "neutral",
+      "term": "eagles",
+      "count": 179,
+      "z": 4.02
+    },
+    {
+      "class": "neutral",
+      "term": "open",
+      "count": 272,
+      "z": 3.939
+    },
+    {
+      "class": "neutral",
+      "term": "says",
+      "count": 281,
+      "z": 3.91
+    },
+    {
+      "class": "neutral",
+      "term": "coach",
+      "count": 126,
+      "z": 3.849
+    },
+    {
+      "class": "positive",
+      "term": "happy",
+      "count": 824,
+      "z": 17.589
+    },
+    {
+      "class": "positive",
+      "term": "love",
+      "count": 957,
+      "z": 17.095
+    },
+    {
+      "class": "positive",
+      "term": "good",
+      "count": 1152,
+      "z": 16.271
+    },
+    {
+      "class": "positive",
+      "term": "great",
+      "count": 715,
+      "z": 14.574
+    },
+    {
+      "class": "positive",
+      "term": "best",
+      "count": 848,
+      "z": 14.548
+    },
+    {
+      "class": "positive",
+      "term": "excited",
+      "count": 418,
+      "z": 13.025
+    },
+    {
+      "class": "positive",
+      "term": "day",
+      "count": 2107,
+      "z": 11.41
+    },
+    {
+      "class": "positive",
+      "term": "birthday",
+      "count": 503,
+      "z": 11.176
+    },
+    {
+      "class": "positive",
+      "term": "wait",
+      "count": 586,
+      "z": 11.143
+    },
+    {
+      "class": "positive",
+      "term": "amazing",
+      "count": 236,
+      "z": 10.001
+    },
+    {
+      "class": "positive",
+      "term": "awesome",
+      "count": 191,
+      "z": 8.689
+    },
+    {
+      "class": "positive",
+      "term": "tomorrow",
+      "count": 3456,
+      "z": 8.662
+    }
+  ],
+  "duplicates": {
+    "columns": [
+      "train",
+      "val",
+      "test"
+    ],
+    "index": [
+      "rows",
+      "exact_duplicate_rows",
+      "normalised_unique_texts",
+      "normalised_duplicate_rows",
+      "duplicate_groups",
+      "consistent_label_groups",
+      "conflicting_label_groups",
+      "rows_in_conflicting_groups",
+      "projected_rows_after_phase3_policy"
+    ],
+    "data": [
+      [
+        45615,
+        2000,
+        12284
+      ],
+      [
+        28,
+        0,
+        0
+      ],
+      [
+        45585,
+        2000,
+        12280
+      ],
+      [
+        30,
+        0,
+        4
+      ],
+      [
+        26,
+        0,
+        3
+      ],
+      [
+        23,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        3
+      ],
+      [
+        6,
+        0,
+        7
+      ],
+      [
+        45582,
+        2000,
+        12277
+      ]
+    ]
+  },
+  "conflicting_groups": {
+    "train": [
+      {
+        "size": 2,
+        "labels": "neutral, positive",
+        "ids": "train-16929, train-18334"
+      },
+      {
+        "size": 2,
+        "labels": "neutral, positive",
+        "ids": "train-16293, train-43865"
+      },
+      {
+        "size": 2,
+        "labels": "negative, neutral",
+        "ids": "train-28331, train-45079"
+      }
+    ],
+    "val": [],
+    "test": [
+      {
+        "size": 3,
+        "labels": "negative, neutral",
+        "ids": "test-01601, test-05188, test-07777"
+      },
+      {
+        "size": 2,
+        "labels": "negative, neutral",
+        "ids": "test-00425, test-05202"
+      },
+      {
+        "size": 2,
+        "labels": "negative, neutral",
+        "ids": "test-05378, test-09762"
+      }
+    ]
+  },
+  "label_shift": {
+    "columns": [
+      "chi2",
+      "dof",
+      "p_value",
+      "cramers_v",
+      "total_variation",
+      "jensen_shannon_distance"
+    ],
+    "index": [
+      "train vs val",
+      "train vs test",
+      "val vs test"
+    ],
+    "data": [
+      [
+        3.1043701797,
+        2.0,
+        0.2117846993,
+        0.0080744855,
+        0.0187061822,
+        0.0170801305
+      ],
+      [
+        2531.5285213678,
+        2.0,
+        0.0,
+        0.2091008898,
+        0.1979557913,
+        0.2160715019
+      ],
+      [
+        528.6084037011,
+        2.0,
+        1.637357798e-115,
+        0.192372111,
+        0.2161590687,
+        0.2259337117
+      ]
+    ]
+  },
+  "length_shift": {
+    "columns": [
+      "ks_statistic",
+      "ks_p_value",
+      "median_a",
+      "median_b",
+      "mean_a",
+      "mean_b"
+    ],
+    "index": [
+      "train vs val (n_chars)",
+      "train vs val (n_words)",
+      "train vs test (n_chars)",
+      "train vs test (n_words)",
+      "val vs test (n_chars)",
+      "val vs test (n_words)"
+    ],
+    "data": [
+      [
+        0.0286375096,
+        0.0846794889,
+        113.0,
+        113.0,
+        106.9328510358,
+        107.542
+      ],
+      [
+        0.0246123534,
+        0.1929148427,
+        20.0,
+        20.0,
+        19.2374438233,
+        19.4445
+      ],
+      [
+        0.2037049555,
+        0.0,
+        113.0,
+        95.0,
+        106.9328510358,
+        91.348095083
+      ],
+      [
+        0.3119119938,
+        0.0,
+        20.0,
+        15.0,
+        19.2374438233,
+        14.8594920221
+      ],
+      [
+        0.2248681211,
+        6.738824554e-77,
+        113.0,
+        95.0,
+        107.542,
+        91.348095083
+      ],
+      [
+        0.330742592,
+        3.747839228e-168,
+        20.0,
+        15.0,
+        19.4445,
+        14.8594920221
+      ]
+    ]
+  },
+  "constant_prediction_reference": {
+    "predicted": "neutral",
+    "columns": [
+      "accuracy",
+      "macro_recall",
+      "macro_f1"
+    ],
+    "index": [
+      "train",
+      "val",
+      "test"
+    ],
+    "data": [
+      [
+        0.453206,
+        0.333333,
+        0.207911
+      ],
+      [
+        0.4345,
+        0.333333,
+        0.201929
+      ],
+      [
+        0.483312,
+        0.333333,
+        0.217222
+      ]
+    ]
+  },
+  "generated_at": "2026-12-04T14:58:11+00:00",
+  "environment": {
+    "python": "3.14.7",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "commentscope": "0.1.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "nltk": "3.10.4",
+      "vaderSentiment": "3.3.2",
+      "emoji": "2.16.0",
+      "requests": "2.34.2",
+      "google-api-python-client": "2.203.0",
+      "streamlit": "1.68.0"
+    },
+    "git": {
+      "commit": "bcef77a8a517aeb117e73093436bc0201af0f53b",
+      "branch": "feature/phase0-1-foundation-data",
+      "dirty": true
+    }
+  },
+  "notes": {
+    "n_chars": "length of text with leading/trailing whitespace stripped",
+    "n_words": "count of whitespace-separated words",
+    "tokeniser": "commentscope.analysis.eda.eda_tokens (descriptive only)",
+    "raw_text": "not printed or saved (licence unresolved)"
+  }
+}
