@@ -1,0 +1,650 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-04T16:30:45+00:00",
+  "dataset": "tweeteval_sentiment",
+  "source_commit": "4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66",
+  "raw_inputs_sha256": {
+    "mapping.txt": "c0572796fbe261d8ea5fd16c5061076fbba49bc69fc865d6abccaf60daacee24",
+    "train_text.txt": "368f01052ea6fd8ffc408a2a2e6ac9669e31542581a0396ef16591ea26eb98a6",
+    "train_labels.txt": "122bfb1732fb6995b0e5c5f726c0ba457c469c3b6e60513007ce5037f23e65d4",
+    "val_text.txt": "e5b021e6fc45064c260b09814b803d8f56cada519c4d952d72f43d48a350a964",
+    "val_labels.txt": "b4566926c72e2e4e2916c864def94e76c4cdde52446af2c7ba4fc2006e057e51",
+    "test_text.txt": "09a93a55c63fd93f97485ef7302889d7edb4091cd49733aa37da094f0bfa0675",
+    "test_labels.txt": "6afb4afe9374d1f983bcf9a7c79b108d0f37fdf020a83f30488309bed215db9d"
+  },
+  "cleaning_pipeline": {
+    "version": "1.0.0",
+    "steps": [
+      {
+        "name": "decode_literal_escapes",
+        "description": "Decode confirmed literal \\uXXXX escapes (\\u2019, \\u002c)."
+      },
+      {
+        "name": "decode_escaped_quotes",
+        "description": "Decode serialised quotation marks \\\"\" and \\\"\"\"\" to \"; a lone \\\" is kept."
+      },
+      {
+        "name": "decode_html_entities",
+        "description": "Decode semicolon-terminated HTML entities, repeated until stable (max 3 passes)."
+      },
+      {
+        "name": "normalise_unicode_nfc",
+        "description": "Unicode NFC (canonical composition)."
+      },
+      {
+        "name": "standardise_apostrophes",
+        "description": "Map U+2019, U+2018, U+201B, U+02BC, U+FF07 to ASCII apostrophe."
+      },
+      {
+        "name": "standardise_ellipses",
+        "description": "Replace each U+2026 with '...'; ASCII dot runs are kept exactly."
+      },
+      {
+        "name": "strip_outer_whitespace",
+        "description": "Strip leading and trailing whitespace."
+      }
+    ],
+    "confirmed_literal_escapes": {
+      "\\u2019": "’",
+      "\\u002c": ","
+    },
+    "apostrophe_variants": {
+      "U+2019": "RIGHT SINGLE QUOTATION MARK",
+      "U+2018": "LEFT SINGLE QUOTATION MARK",
+      "U+201B": "SINGLE HIGH-REVERSED-9 QUOTATION MARK",
+      "U+02BC": "MODIFIER LETTER APOSTROPHE",
+      "U+FF07": "FULLWIDTH APOSTROPHE"
+    },
+    "escaped_quote_forms": [
+      "\\\"\"",
+      "\\\"\"\"\""
+    ],
+    "unicode_ellipsis_replacement": "...",
+    "ascii_dot_runs": "unchanged",
+    "whole_text_quotes": "unchanged",
+    "html_max_passes": 3
+  },
+  "dedup_policy": "Training-set duplicate policy (approved for Phase 3).\n\nRows are grouped by ``dedup_key(cleaned_text)``: the cleaned text, NFKC-normalised,\nwith whitespace runs collapsed, stripped and case-folded (``normalise_for_dedup``,\nthe same normalisation the Phase 1 validator and Phase 2 EDA used).\n\n* A group whose rows carry **more than one label** is removed entirely: there is\n  no principled way to pick the correct label.\n* A group with **one label and several rows** keeps its first row in file order\n  (lowest row index) and removes the rest.\n* Singletons are kept.\n\nOnly the training split is filtered. Validation and test keep every row; their\nduplicate statistics are reported for information only.",
+  "outputs_dir": "data/processed/tweeteval_sentiment",
+  "outputs": {
+    "train.parquet": {
+      "rows": 45579,
+      "sha256": "bc195c794fd28e0dfc182deb8471d547d53290666a1537a699ae12da0bd20ff3",
+      "bytes": 7515753
+    },
+    "val.parquet": {
+      "rows": 2000,
+      "sha256": "841acfe27646805c0d00acb560ea4de494339dee0b0b7a538b9f5a14acafe043",
+      "bytes": 339535
+    },
+    "test.parquet": {
+      "rows": 12284,
+      "sha256": "aac579f8992470ed77af3e458cfdb0c734bff4509d86ae5357af0bb965dc6efe",
+      "bytes": 1816896
+    },
+    "train_removed.parquet": {
+      "rows": 36,
+      "sha256": "456d09569c562c8ab749cd8e8b1c76e62d6a42906fae0aae12aaf0734f6a9286",
+      "bytes": 4789
+    }
+  },
+  "safeguards": [
+    "Identical deterministic cleaning (clean_text) applied to train, val and test.",
+    "Cleaning is stateless: nothing is fitted, so no statistic flows between splits.",
+    "Duplicate removal reads training rows only; val/test rows are never removed.",
+    "Test labels and test performance are not used for any preprocessing decision.",
+    "Raw files are verified against data/MANIFEST.json before and after the build.",
+    "Original text is preserved in raw_text next to cleaned_text."
+  ],
+  "cleaning": {
+    "train": {
+      "rows": 45615,
+      "rows_changed": 45615,
+      "rows_changed_by_step": {
+        "decode_literal_escapes": 5111,
+        "decode_escaped_quotes": 709,
+        "decode_html_entities": 1924,
+        "normalise_unicode_nfc": 0,
+        "standardise_apostrophes": 3245,
+        "standardise_ellipses": 0,
+        "strip_outer_whitespace": 45615
+      },
+      "empty_after_cleaning": 0,
+      "ends_with_ellipsis_marker": {
+        "raw": 4627,
+        "cleaned": 4627
+      },
+      "rows_matching_after_cleaning": {
+        "confirmed_literal_escape": 0,
+        "any_literal_u_escape": 0,
+        "serialised_escaped_quote": 0,
+        "backslash_quote_any": 1,
+        "entity_like": 1,
+        "unicode_ellipsis": 0,
+        "apostrophe_variant": 0,
+        "outer_whitespace": 0
+      },
+      "rows_matching_before_cleaning": {
+        "confirmed_literal_escape": 5111,
+        "any_literal_u_escape": 5111,
+        "serialised_escaped_quote": 709,
+        "backslash_quote_any": 710,
+        "entity_like": 1925,
+        "unicode_ellipsis": 0,
+        "apostrophe_variant": 0,
+        "outer_whitespace": 45615
+      }
+    },
+    "val": {
+      "rows": 2000,
+      "rows_changed": 2000,
+      "rows_changed_by_step": {
+        "decode_literal_escapes": 206,
+        "decode_escaped_quotes": 27,
+        "decode_html_entities": 88,
+        "normalise_unicode_nfc": 0,
+        "standardise_apostrophes": 129,
+        "standardise_ellipses": 0,
+        "strip_outer_whitespace": 2000
+      },
+      "empty_after_cleaning": 0,
+      "ends_with_ellipsis_marker": {
+        "raw": 184,
+        "cleaned": 184
+      },
+      "rows_matching_after_cleaning": {
+        "confirmed_literal_escape": 0,
+        "any_literal_u_escape": 0,
+        "serialised_escaped_quote": 0,
+        "backslash_quote_any": 0,
+        "entity_like": 0,
+        "unicode_ellipsis": 0,
+        "apostrophe_variant": 0,
+        "outer_whitespace": 0
+      },
+      "rows_matching_before_cleaning": {
+        "confirmed_literal_escape": 206,
+        "any_literal_u_escape": 206,
+        "serialised_escaped_quote": 27,
+        "backslash_quote_any": 27,
+        "entity_like": 88,
+        "unicode_ellipsis": 0,
+        "apostrophe_variant": 0,
+        "outer_whitespace": 2000
+      }
+    },
+    "test": {
+      "rows": 12284,
+      "rows_changed": 12284,
+      "rows_changed_by_step": {
+        "decode_literal_escapes": 0,
+        "decode_escaped_quotes": 0,
+        "decode_html_entities": 10,
+        "normalise_unicode_nfc": 0,
+        "standardise_apostrophes": 309,
+        "standardise_ellipses": 1331,
+        "strip_outer_whitespace": 12284
+      },
+      "empty_after_cleaning": 0,
+      "ends_with_ellipsis_marker": {
+        "raw": 1681,
+        "cleaned": 1681
+      },
+      "rows_matching_after_cleaning": {
+        "confirmed_literal_escape": 0,
+        "any_literal_u_escape": 0,
+        "serialised_escaped_quote": 0,
+        "backslash_quote_any": 0,
+        "entity_like": 0,
+        "unicode_ellipsis": 0,
+        "apostrophe_variant": 0,
+        "outer_whitespace": 0
+      },
+      "rows_matching_before_cleaning": {
+        "confirmed_literal_escape": 0,
+        "any_literal_u_escape": 0,
+        "serialised_escaped_quote": 0,
+        "backslash_quote_any": 0,
+        "entity_like": 10,
+        "unicode_ellipsis": 1331,
+        "apostrophe_variant": 308,
+        "outer_whitespace": 12284
+      }
+    }
+  },
+  "duplicates_before_policy": {
+    "train": {
+      "rows": 45615,
+      "unique_keys": 45582,
+      "rows_in_duplicate_groups": 62,
+      "duplicate_groups": 29,
+      "conflicting_label_groups": 3,
+      "rows_in_conflicting_groups": 6
+    },
+    "val": {
+      "rows": 2000,
+      "unique_keys": 2000,
+      "rows_in_duplicate_groups": 0,
+      "duplicate_groups": 0,
+      "conflicting_label_groups": 0,
+      "rows_in_conflicting_groups": 0
+    },
+    "test": {
+      "rows": 12284,
+      "unique_keys": 12280,
+      "rows_in_duplicate_groups": 7,
+      "duplicate_groups": 3,
+      "conflicting_label_groups": 3,
+      "rows_in_conflicting_groups": 7
+    }
+  },
+  "duplicate_surplus_by_level": {
+    "train": {
+      "raw_exact": 28,
+      "cleaned_exact": 32,
+      "cleaned_normalised": 33
+    },
+    "val": {
+      "raw_exact": 0,
+      "cleaned_exact": 0,
+      "cleaned_normalised": 0
+    },
+    "test": {
+      "raw_exact": 0,
+      "cleaned_exact": 0,
+      "cleaned_normalised": 4
+    }
+  },
+  "train_dedup": {
+    "original_rows": 45615,
+    "final_rows": 45579,
+    "removed_total": 36,
+    "removed_duplicate_rows": 30,
+    "removed_conflicting_rows": 6,
+    "duplicate_groups_consistent": 26,
+    "duplicate_groups_conflicting": 3
+  },
+  "train_removed_rows": [
+    {
+      "id": "train-12555",
+      "reason": "duplicate",
+      "group_id": "aa0758b4861c",
+      "kept_id": "train-09660"
+    },
+    {
+      "id": "train-16293",
+      "reason": "conflicting_labels",
+      "group_id": "de6ea27229b9",
+      "kept_id": null
+    },
+    {
+      "id": "train-16312",
+      "reason": "duplicate",
+      "group_id": "4876186948d4",
+      "kept_id": "train-03170"
+    },
+    {
+      "id": "train-16929",
+      "reason": "conflicting_labels",
+      "group_id": "5e9531b0dcee",
+      "kept_id": null
+    },
+    {
+      "id": "train-18334",
+      "reason": "conflicting_labels",
+      "group_id": "5e9531b0dcee",
+      "kept_id": null
+    },
+    {
+      "id": "train-19532",
+      "reason": "duplicate",
+      "group_id": "413f9771d991",
+      "kept_id": "train-00338"
+    },
+    {
+      "id": "train-22040",
+      "reason": "duplicate",
+      "group_id": "ab0ed97f60ec",
+      "kept_id": "train-04658"
+    },
+    {
+      "id": "train-22163",
+      "reason": "duplicate",
+      "group_id": "d061c1cf24fb",
+      "kept_id": "train-04925"
+    },
+    {
+      "id": "train-22336",
+      "reason": "duplicate",
+      "group_id": "b474bdcf358a",
+      "kept_id": "train-19965"
+    },
+    {
+      "id": "train-22568",
+      "reason": "duplicate",
+      "group_id": "c57759affd39",
+      "kept_id": "train-12396"
+    },
+    {
+      "id": "train-23020",
+      "reason": "duplicate",
+      "group_id": "283f81c633e3",
+      "kept_id": "train-07074"
+    },
+    {
+      "id": "train-23579",
+      "reason": "duplicate",
+      "group_id": "feb05edc4dcd",
+      "kept_id": "train-21377"
+    },
+    {
+      "id": "train-28152",
+      "reason": "duplicate",
+      "group_id": "3c4a76db75db",
+      "kept_id": "train-22600"
+    },
+    {
+      "id": "train-28331",
+      "reason": "conflicting_labels",
+      "group_id": "9761b522f27c",
+      "kept_id": null
+    },
+    {
+      "id": "train-30131",
+      "reason": "duplicate",
+      "group_id": "6d2177cb0bf1",
+      "kept_id": "train-12041"
+    },
+    {
+      "id": "train-30775",
+      "reason": "duplicate",
+      "group_id": "8ab668cbd9d0",
+      "kept_id": "train-14436"
+    },
+    {
+      "id": "train-31992",
+      "reason": "duplicate",
+      "group_id": "3c4a76db75db",
+      "kept_id": "train-22600"
+    },
+    {
+      "id": "train-32072",
+      "reason": "duplicate",
+      "group_id": "2ae76c3216de",
+      "kept_id": "train-01350"
+    },
+    {
+      "id": "train-33289",
+      "reason": "duplicate",
+      "group_id": "6e44526c8c05",
+      "kept_id": "train-24941"
+    },
+    {
+      "id": "train-33426",
+      "reason": "duplicate",
+      "group_id": "19cafb78b2ae",
+      "kept_id": "train-19752"
+    },
+    {
+      "id": "train-33619",
+      "reason": "duplicate",
+      "group_id": "f995c15af0b7",
+      "kept_id": "train-27771"
+    },
+    {
+      "id": "train-35066",
+      "reason": "duplicate",
+      "group_id": "8a70187fc2cd",
+      "kept_id": "train-15967"
+    },
+    {
+      "id": "train-35123",
+      "reason": "duplicate",
+      "group_id": "bcb3e6883a55",
+      "kept_id": "train-32005"
+    },
+    {
+      "id": "train-35234",
+      "reason": "duplicate",
+      "group_id": "85415d2af147",
+      "kept_id": "train-21830"
+    },
+    {
+      "id": "train-35258",
+      "reason": "duplicate",
+      "group_id": "b728eb7f44a4",
+      "kept_id": "train-22678"
+    },
+    {
+      "id": "train-35462",
+      "reason": "duplicate",
+      "group_id": "d3ab740df968",
+      "kept_id": "train-26384"
+    },
+    {
+      "id": "train-36867",
+      "reason": "duplicate",
+      "group_id": "b474bdcf358a",
+      "kept_id": "train-19965"
+    },
+    {
+      "id": "train-38883",
+      "reason": "duplicate",
+      "group_id": "145618ba9bc1",
+      "kept_id": "train-23594"
+    },
+    {
+      "id": "train-39410",
+      "reason": "duplicate",
+      "group_id": "f25253e89c8f",
+      "kept_id": "train-35017"
+    },
+    {
+      "id": "train-39670",
+      "reason": "duplicate",
+      "group_id": "feb05edc4dcd",
+      "kept_id": "train-21377"
+    },
+    {
+      "id": "train-40160",
+      "reason": "duplicate",
+      "group_id": "0fec3aeeceee",
+      "kept_id": "train-22917"
+    },
+    {
+      "id": "train-40284",
+      "reason": "duplicate",
+      "group_id": "c9891dc5080c",
+      "kept_id": "train-22091"
+    },
+    {
+      "id": "train-43865",
+      "reason": "conflicting_labels",
+      "group_id": "de6ea27229b9",
+      "kept_id": null
+    },
+    {
+      "id": "train-44012",
+      "reason": "duplicate",
+      "group_id": "6e44526c8c05",
+      "kept_id": "train-24941"
+    },
+    {
+      "id": "train-44837",
+      "reason": "duplicate",
+      "group_id": "d30d8ff7c255",
+      "kept_id": "train-37326"
+    },
+    {
+      "id": "train-45079",
+      "reason": "conflicting_labels",
+      "group_id": "9761b522f27c",
+      "kept_id": null
+    }
+  ],
+  "label_counts": {
+    "train_before_policy": {
+      "negative": 7093,
+      "neutral": 20673,
+      "positive": 17849
+    },
+    "train_after_policy": {
+      "negative": 7091,
+      "neutral": 20650,
+      "positive": 17838
+    },
+    "val": {
+      "negative": 312,
+      "neutral": 869,
+      "positive": 819
+    },
+    "test": {
+      "negative": 3972,
+      "neutral": 5937,
+      "positive": 2375
+    }
+  },
+  "final_rows": {
+    "train": 45579,
+    "val": 2000,
+    "test": 12284
+  },
+  "cross_split_overlap_after_cleaning": {
+    "train__val": 0,
+    "train__test": 0,
+    "val__test": 0
+  },
+  "test_conflicting_label_groups": [
+    {
+      "group_id": "21dd948de994",
+      "ids": [
+        "test-00425",
+        "test-05202"
+      ],
+      "labels": [
+        "negative",
+        "neutral"
+      ]
+    },
+    {
+      "group_id": "cf94cb261f92",
+      "ids": [
+        "test-01601",
+        "test-05188",
+        "test-07777"
+      ],
+      "labels": [
+        "negative",
+        "neutral",
+        "negative"
+      ]
+    },
+    {
+      "group_id": "30ae9484feba",
+      "ids": [
+        "test-05378",
+        "test-09762"
+      ],
+      "labels": [
+        "negative",
+        "neutral"
+      ]
+    }
+  ],
+  "quote_evidence_raw": {
+    "train": {
+      "escaped_quotes": {
+        "rows_with_backslash_quote": 710,
+        "run_length_counts": {
+          "1": 1,
+          "2": 386,
+          "3": 35,
+          "4": 1047,
+          "5": 67
+        },
+        "run_length_counts_at_text_end": {
+          "1": 1,
+          "2": 5,
+          "3": 35,
+          "4": 12,
+          "5": 67
+        }
+      },
+      "outer_quotes": {
+        "rows": 45615,
+        "wrapped": 6350,
+        "wrapped_share": 0.1392,
+        "wrapped_csv_shaped": 6271,
+        "wrapped_csv_shaped_with_comma_or_inner_quote": 6241,
+        "wrapped_with_doubled_inner_quote": 1331,
+        "p_wrapped_given_comma": 0.4345,
+        "p_wrapped_given_no_comma": 0.0308
+      }
+    },
+    "val": {
+      "escaped_quotes": {
+        "rows_with_backslash_quote": 27,
+        "run_length_counts": {
+          "2": 15,
+          "3": 2,
+          "4": 34,
+          "5": 2
+        },
+        "run_length_counts_at_text_end": {
+          "3": 2,
+          "5": 2
+        }
+      },
+      "outer_quotes": {
+        "rows": 2000,
+        "wrapped": 260,
+        "wrapped_share": 0.13,
+        "wrapped_csv_shaped": 259,
+        "wrapped_csv_shaped_with_comma_or_inner_quote": 259,
+        "wrapped_with_doubled_inner_quote": 57,
+        "p_wrapped_given_comma": 0.4202,
+        "p_wrapped_given_no_comma": 0.0265
+      }
+    },
+    "test": {
+      "escaped_quotes": {
+        "rows_with_backslash_quote": 0,
+        "run_length_counts": {},
+        "run_length_counts_at_text_end": {}
+      },
+      "outer_quotes": {
+        "rows": 12284,
+        "wrapped": 19,
+        "wrapped_share": 0.0015,
+        "wrapped_csv_shaped": 15,
+        "wrapped_csv_shaped_with_comma_or_inner_quote": 4,
+        "wrapped_with_doubled_inner_quote": 0,
+        "p_wrapped_given_comma": 0.0016,
+        "p_wrapped_given_no_comma": 0.0015
+      }
+    }
+  },
+  "environment": {
+    "python": "3.14.7",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "commentscope": "0.1.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "nltk": "3.10.4",
+      "vaderSentiment": "3.3.2",
+      "emoji": "2.16.0",
+      "requests": "2.34.2",
+      "google-api-python-client": "2.203.0",
+      "streamlit": "1.68.0"
+    },
+    "git": {
+      "commit": "d44a60765d0a2bbb400e2a29261450020d41d550",
+      "branch": "feature/phase0-1-foundation-data",
+      "dirty": true
+    }
+  }
+}
