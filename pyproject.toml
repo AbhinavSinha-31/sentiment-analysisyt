@@ -38,6 +38,7 @@ dev = ["pytest>=8", "jupyter>=1.1", "ipykernel>=6.29"]
 commentscope-download = "commentscope.data.download:main"
 commentscope-validate = "commentscope.data.validate:main"
 commentscope-preprocess = "commentscope.preprocessing.build:main"
+commentscope-train-baselines = "commentscope.models.train:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

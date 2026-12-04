@@ -74,3 +74,37 @@ youtube:
   max_results_per_page: 100
   text_format: plainText
   default_max_comments: 500
+
+# Phase 4 baselines. All grids and the selection rule are fixed here, before any model is
+# trained. Models are fitted on processed train only; hyperparameters and the model are
+# chosen on processed val only. The official test split is not read in Phase 4.
+baselines:
+  output_dir: models/baselines            # git-ignored binaries + model cards
+  results_dir: reports/metrics/baselines  # committed metrics (no tweet text)
+  selection:
+    metric: macro_f1                      # primary for tuning and model choice
+    tie_breakers: [macro_recall, accuracy]
+  bootstrap:
+    resamples: 2000                       # val confidence intervals (percentile)
+    confidence: 0.95
+  vader:
+    # Symmetric neutral band on the compound score: >= t positive, <= -t negative.
+    # 0.05 is the threshold recommended by the VADER authors.
+    neutral_threshold_grid: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5]
+  tfidf:
+    lowercase: true
+    # Words with internal apostrophes stay whole ("don't"), hashtags and mentions keep
+    # their prefix, single-character tokens are kept. No stop-word removal (negations matter).
+    token_pattern: '(?u)[#@]?\w+(?:''\w+)*'
+    ngram_range_grid: [[1, 1], [1, 2]]
+    min_df: 2
+    max_df: 1.0
+    sublinear_tf: true
+  logreg:
+    C_grid: [0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+    class_weight_grid: [null, balanced]   # "balanced" uses TRAIN class counts only
+    max_iter: 3000
+  linear_svm:
+    C_grid: [0.01, 0.03, 0.1, 0.3, 1.0]
+    class_weight_grid: [null, balanced]
+    max_iter: 20000
