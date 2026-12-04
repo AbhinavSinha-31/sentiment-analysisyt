@@ -1,0 +1,108 @@
+{
+  "label": "POST-RUN PROVENANCE ADDENDUM - not part of the original final holdout run",
+  "note": "Written after the single final holdout evaluation. It adds information that the run did not record. Nothing here was captured during the run, and the original results file was not modified. File modification times indicate, but do not prove, historical file contents.",
+  "captured_at_utc": "2026-12-04T17:35:38+00:00",
+  "capture_git_state": {
+    "head": "88c752d6d61d54a61f82958a651640fab6e17f3b",
+    "branch": "feature/phase0-1-foundation-data"
+  },
+  "original_results": {
+    "path": "reports/metrics/final_test/final_test_results.json",
+    "sha256": "2fa6ced65db85bbfe3e428c6ba74c1b0ffd24dd4ce0de91a32ee03f9175ecfbe",
+    "file_modified_at_utc": "2026-12-04T17:09:12+00:00",
+    "evaluated_at_recorded_in_file": "2026-12-04T17:09:09+00:00",
+    "classification_report": {
+      "path": "reports/metrics/final_test/classification_report_test.txt",
+      "sha256": "45716f300260e0522617aecd68e55c9e70463ba1bd20814ff177888f6fdb9682",
+      "file_modified_at_utc": "2026-12-04T17:09:09+00:00"
+    }
+  },
+  "run_time_git_state_as_recorded": {
+    "commit": "88c752d6d61d54a61f82958a651640fab6e17f3b",
+    "branch": "feature/phase0-1-foundation-data",
+    "dirty": true,
+    "source": "final_test_results.json -> environment.git (captured during the run)",
+    "meaning": "The run executed on commit 88c752d with uncommitted changes; the evaluation code was not committed at run time."
+  },
+  "uncommitted_files_at_run_time": [
+    {
+      "path": "configs/default.yaml",
+      "status_at_run_time": "modified relative to 88c752d",
+      "sha256_at_capture": "e90c8bf0ff5e605ba5eb2662f57bdb866d3eee11e7a3860ec3e6f58566049201",
+      "modified_at_utc": "2026-12-04T17:02:49+00:00",
+      "timestamp_indication": "last modified before evaluated_at; timestamp indicates no change since before the run"
+    },
+    {
+      "path": "pyproject.toml",
+      "status_at_run_time": "modified relative to 88c752d",
+      "sha256_at_capture": "522f4e433abd5e9913316d4179a671f55ba9e458355c3e76f223a5b240c29721",
+      "modified_at_utc": "2026-12-04T17:08:51+00:00",
+      "timestamp_indication": "last modified before evaluated_at; timestamp indicates no change since before the run"
+    },
+    {
+      "path": "src/commentscope/models/evaluation.py",
+      "status_at_run_time": "modified relative to 88c752d",
+      "sha256_at_capture": "5b97104d34dce68ccf4054ea723cd76fb9e7ce948beafe9b020658ff21806663",
+      "modified_at_utc": "2026-12-04T17:03:03+00:00",
+      "timestamp_indication": "last modified before evaluated_at; timestamp indicates no change since before the run"
+    },
+    {
+      "path": "src/commentscope/models/final_eval.py",
+      "status_at_run_time": "untracked relative to 88c752d",
+      "sha256_at_capture": "d9e6a25753bd0225f468c09016cb42f9cb0a29eeaed36ba1651696c49942bb2b",
+      "modified_at_utc": "2026-12-04T17:05:55+00:00",
+      "timestamp_indication": "last modified before evaluated_at; timestamp indicates no change since before the run"
+    },
+    {
+      "path": "src/commentscope/analysis/final_test_figures.py",
+      "status_at_run_time": "untracked relative to 88c752d",
+      "sha256_at_capture": "95ad7789ea517e9b6859aeb94f361c96504e2504eb7d738794b2382ddb3a9b26",
+      "modified_at_utc": "2026-12-04T17:09:46+00:00",
+      "timestamp_indication": "MODIFIED AFTER THE RUN; current contents differ from the version used at run time",
+      "post_run_change": "Presentation only: Figure 15 value labels placed in one column clear of the reference line, and the '21-1000' word-count label displayed as '21+'. The version used at run time drew the same four figures from the same results; those original PNGs were overwritten by the redraw."
+    },
+    {
+      "path": "tests/test_final_eval.py",
+      "status_at_run_time": "untracked relative to 88c752d",
+      "sha256_at_capture": "398115ae8d3800a01fb7075e10e08c3eb556b4c6f53f5aab55c79305fb7b9bab",
+      "modified_at_utc": "2026-12-04T17:07:50+00:00",
+      "timestamp_indication": "last modified before evaluated_at; timestamp indicates no change since before the run"
+    }
+  ],
+  "outputs_redrawn_after_run": [
+    {
+      "path": "reports/figures/fig12_confusion_val_test.png",
+      "sha256_at_capture": "4d1ef7cf66f5d05de9f4f52d18775ff2e5d283fb3422dc28aca80ea88c242faf",
+      "modified_at_utc": "2026-12-04T17:09:49+00:00",
+      "origin": "redrawn after the run from final_test_results.json with make_final_figures; no evaluation, test-split or model access"
+    },
+    {
+      "path": "reports/figures/fig13_metrics_val_vs_test.png",
+      "sha256_at_capture": "29882904bf09ef244409c7e2dd83d49e0d4f47db7edcf4b6f9eaf0d0f5a068d4",
+      "modified_at_utc": "2026-12-04T17:09:50+00:00",
+      "origin": "redrawn after the run from final_test_results.json with make_final_figures; no evaluation, test-split or model access"
+    },
+    {
+      "path": "reports/figures/fig14_class_distribution_test.png",
+      "sha256_at_capture": "6ff1d1b008b92b7211e23ddccdc4030e99e64bced1cfa7a3cb52980919469cc3",
+      "modified_at_utc": "2026-12-04T17:09:50+00:00",
+      "origin": "redrawn after the run from final_test_results.json with make_final_figures; no evaluation, test-split or model access"
+    },
+    {
+      "path": "reports/figures/fig15_test_slices.png",
+      "sha256_at_capture": "f20c12bc12f208593dbee76188be184b36d7dcfae27b991d622d451e1ccdc16f",
+      "modified_at_utc": "2026-12-04T17:09:50+00:00",
+      "origin": "redrawn after the run from final_test_results.json with make_final_figures; no evaluation, test-split or model access"
+    }
+  ],
+  "environment_versions_not_captured_by_run": {
+    "joblib": "1.6.0",
+    "pyarrow": "26.0.1",
+    "source": "read from the same project .venv after the evaluation via importlib.metadata; NOT captured in the original run (these packages are not in the tracked-package list)"
+  },
+  "bootstrap_seeds": {
+    "test": 42,
+    "validation": 43,
+    "source": "confirmed from the evaluation code, src/commentscope/models/final_eval.py lines 217-218 (test uses config seed, validation uses config seed + 1); the original results metadata records only the config seed (42), not the per-split bootstrap seeds"
+  }
+}

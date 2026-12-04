@@ -39,6 +39,7 @@ commentscope-download = "commentscope.data.download:main"
 commentscope-validate = "commentscope.data.validate:main"
 commentscope-preprocess = "commentscope.preprocessing.build:main"
 commentscope-train-baselines = "commentscope.models.train:main"
+commentscope-evaluate-test = "commentscope.models.final_eval:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

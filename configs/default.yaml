@@ -108,3 +108,23 @@ baselines:
     C_grid: [0.01, 0.03, 0.1, 0.3, 1.0]
     class_weight_grid: [null, balanced]
     max_iter: 20000
+
+# Final holdout evaluation of the approved model (decision of 2026-12-04, before any test use).
+# Everything here is fixed before the official test split is read. The run is single-use:
+# it refuses to overwrite existing final results.
+final_evaluation:
+  model: tfidf_linear_svm
+  expected_params:                    # the approved configuration; the run stops on any mismatch
+    ngram_range: [1, 1]
+    C: 0.3
+    class_weight: balanced
+  expected_seed: 42
+  results_dir: reports/metrics/final_test      # committed (no tweet text)
+  predictions_dir: models/final_test           # git-ignored (row ids + predictions)
+  bootstrap:
+    resamples: 2000
+    confidence: 0.95
+  # Diagnostic slices motivated by the Phase 2 EDA. Reported only; never used to change anything.
+  slices:
+    word_count_bins: [0, 10, 20, 1000]          # (0,10], (10,20], (20,1000] words
+    oov_share_bins: [0.0, 0.1, 0.25, 0.5, 1.0]  # share of tokens outside the model vocabulary

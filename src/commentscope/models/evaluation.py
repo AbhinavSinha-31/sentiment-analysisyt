@@ -115,3 +115,70 @@ def paired_bootstrap(y_true: np.ndarray, pred_a: np.ndarray, pred_b: np.ndarray,
         out[name] = {"mean_difference": float(d.mean()), "low": float(np.quantile(d, lo)),
                      "high": float(np.quantile(d, hi)), "share_a_better": float((d > 0).mean())}
     return out
+
+
+BOOTSTRAP_CHUNK = 250
+
+
+def bootstrap_confusion_stack(y_true: np.ndarray, y_pred: np.ndarray, n_classes: int, resamples: int,
+                              seed: int, chunk_size: int = BOOTSTRAP_CHUNK) -> np.ndarray:
+    """Confusion matrices of ``resamples`` bootstrap resamples, shape (B, K, K).
+
+    Indices are drawn from one seeded generator in fixed-size chunks, so memory stays bounded
+    and the result depends only on (seed, resamples, chunk_size). For ``resamples <=
+    chunk_size`` the draws equal ``bootstrap_indices(n, resamples, seed)``.
+    """
+    rng = np.random.default_rng(seed)
+    n = len(y_true)
+    parts, remaining = [], resamples
+    while remaining > 0:
+        m = min(chunk_size, remaining)
+        parts.append(_cm_stack(y_true, y_pred, rng.integers(0, n, size=(m, n)), n_classes))
+        remaining -= m
+    return np.concatenate(parts, axis=0)
+
+
+def metrics_from_confusion_stack(cm_stack: np.ndarray) -> dict[str, np.ndarray]:
+    """Vectorised metrics for a stack of confusion matrices (B, K, K).
+
+    Returns arrays of shape (B,) for overall metrics and (B, K) for per-class metrics.
+    """
+    tp = np.diagonal(cm_stack, axis1=1, axis2=2).astype(float)
+    support = cm_stack.sum(axis=2).astype(float)
+    predicted = cm_stack.sum(axis=1).astype(float)
+    total = support.sum(axis=1, keepdims=True)
+    precision = _safe_div(tp, predicted)
+    recall = _safe_div(tp, support)
+    f1 = _safe_div(2 * precision * recall, precision + recall)
+    weights = _safe_div(support, np.broadcast_to(total, support.shape))
+    return {
+        "accuracy": _safe_div(tp.sum(axis=1), total[:, 0]),
+        "macro_f1": f1.mean(axis=1),
+        "macro_recall": recall.mean(axis=1),
+        "macro_precision": precision.mean(axis=1),
+        "weighted_f1": (f1 * weights).sum(axis=1),
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+    }
+
+
+def bootstrap_all_cis(y_true: np.ndarray, y_pred: np.ndarray, class_names: Sequence[str], resamples: int,
+                      seed: int, confidence: float) -> dict[str, Any]:
+    """Percentile intervals for every overall and per-class metric."""
+    stack = bootstrap_confusion_stack(y_true, y_pred, len(class_names), resamples, seed)
+    m = metrics_from_confusion_stack(stack)
+    lo, hi = (1 - confidence) / 2, 1 - (1 - confidence) / 2
+
+    def ci(values: np.ndarray) -> dict[str, float]:
+        return {"low": float(np.quantile(values, lo)), "high": float(np.quantile(values, hi)),
+                "std": float(values.std(ddof=1))}
+
+    out: dict[str, Any] = {k: ci(m[k]) for k in ("accuracy", "macro_f1", "macro_recall",
+                                                  "macro_precision", "weighted_f1")}
+    out["per_class"] = {
+        name: {k: ci(m[k][:, i]) for k in ("precision", "recall", "f1")}
+        for i, name in enumerate(class_names)
+    }
+    out["_samples"] = {k: m[k] for k in ("accuracy", "macro_f1", "macro_recall", "weighted_f1")}
+    return out
