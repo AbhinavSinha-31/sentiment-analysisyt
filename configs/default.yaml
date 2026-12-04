@@ -1,0 +1,76 @@
+# CommentScope default configuration.
+# Paths are relative to the repository root.
+
+seed: 42
+
+paths:
+  raw_data: data/raw
+  interim_data: data/interim
+  processed_data: data/processed
+  manifest: data/MANIFEST.json
+  models: models
+  reports: reports
+  metrics: reports/metrics
+  figures: reports/figures
+
+dataset:
+  name: tweeteval_sentiment
+  description: >-
+    TweetEval sentiment subset (SemEval-2017 Task 4A, English tweets),
+    three classes with official train/validation/test splits.
+  source_repo: https://github.com/cardiffnlp/tweeteval
+  # Pinned commit of cardiffnlp/tweeteval (main HEAD as of 2026-12-04, dated 2022-07-08).
+  # The sentiment files were last modified in 3eb5e91 (2020-12-17, "fix sentiment dataset").
+  commit: 4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66
+  last_data_commit: 3eb5e91dd5070b5a5931df4e70cbab5978e3c50c
+  url_template: https://raw.githubusercontent.com/cardiffnlp/tweeteval/{commit}/datasets/sentiment/{filename}
+  files:
+    - mapping.txt
+    - train_text.txt
+    - train_labels.txt
+    - val_text.txt
+    - val_labels.txt
+    - test_text.txt
+    - test_labels.txt
+  splits: [train, val, test]
+  label_mapping:
+    0: negative
+    1: neutral
+    2: positive
+  # Split sizes published on the Hugging Face dataset card (cardiffnlp/tweet_eval).
+  # Used only as a cross-check; validation reports any mismatch.
+  expected_split_sizes:
+    train: 45615
+    val: 2000
+    test: 12284
+  license:
+    summary: >-
+      Unresolved. The TweetEval README states the benchmark is released without
+      restrictions but individual tasks may carry restrictions and Twitter terms apply.
+      The Hugging Face card header says "unknown"; its licensing section lists the
+      sentiment subset as Creative Commons Attribution 3.0 Unported.
+    sources:
+      - https://github.com/cardiffnlp/tweeteval#license
+      - https://huggingface.co/datasets/cardiffnlp/tweet_eval
+    redistribution: Do not commit or redistribute raw data; download with the provided script.
+  citations:
+    - >-
+      Barbieri, F., Camacho-Collados, J., Espinosa-Anke, L., Neves, L. (2020).
+      TweetEval: Unified Benchmark and Comparative Evaluation for Tweet Classification.
+      Findings of EMNLP 2020. arXiv:2010.12421.
+    - >-
+      Rosenthal, S., Farra, N., Nakov, P. (2017). SemEval-2017 Task 4: Sentiment
+      Analysis in Twitter. Proceedings of SemEval-2017, pp. 502-518.
+
+download:
+  timeout_seconds: 60
+  max_retries: 3
+  backoff_seconds: 2.0
+
+youtube:
+  api_key_env: YOUTUBE_API_KEY
+  api_service_name: youtube
+  api_version: v3
+  max_results_per_page: 100
+  text_format: plainText
+  default_max_comments: 500

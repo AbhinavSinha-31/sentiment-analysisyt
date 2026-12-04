@@ -1,0 +1,19 @@
+# Direct runtime dependencies, pinned to versions verified on Python 3.14.7 (Windows x64)
+# on 2026-12-04. Every package installed from a prebuilt wheel (--only-binary=:all:).
+# The complete transitive environment is in requirements-lock.txt.
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+nltk==3.10.4
+vaderSentiment==3.3.2
+emoji==2.16.0
+matplotlib==3.11.2
+seaborn==0.13.2
+pyyaml==6.0.4
+requests==2.34.2
+python-dotenv==1.2.4
+google-api-python-client==2.203.0
+streamlit==1.68.0

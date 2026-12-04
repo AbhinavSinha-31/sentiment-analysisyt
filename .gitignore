@@ -221,3 +221,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------
+# CommentScope
+# ---------------------------------------------------------------------------
+# Raw and derived data are never committed (licence + size). Provenance is
+# tracked instead in data/MANIFEST.json, which IS committed.
+data/raw/*
+data/interim/*
+data/processed/*
+data/youtube/*
+!data/**/.gitkeep
+
+# Trained model artifacts
+models/*
+!models/.gitkeep
+
+# Partial downloads
+*.part

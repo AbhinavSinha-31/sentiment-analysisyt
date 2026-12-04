@@ -1,0 +1,203 @@
+{
+  "dataset": "tweeteval_sentiment",
+  "commit": "4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66",
+  "overall": "warn",
+  "generated_at": "2026-12-04T09:36:58+00:00",
+  "environment": {
+    "python": "3.14.7",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "commentscope": "0.1.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "nltk": "3.10.4",
+      "vaderSentiment": "3.3.2",
+      "emoji": "2.16.0",
+      "requests": "2.34.2",
+      "google-api-python-client": "2.203.0",
+      "streamlit": "1.68.0"
+    },
+    "git": {
+      "commit": "c625b36de6876b2423f52d63c9162dcf93a1b5fb",
+      "branch": "feature/phase0-1-foundation-data",
+      "dirty": true
+    }
+  },
+  "checks": [
+    {
+      "name": "file_integrity",
+      "status": "pass",
+      "detail": "All 7 files match their recorded SHA-256.",
+      "data": {}
+    },
+    {
+      "name": "label_mapping",
+      "status": "pass",
+      "detail": "mapping.txt matches config: {0: 'negative', 1: 'neutral', 2: 'positive'}",
+      "data": {}
+    },
+    {
+      "name": "split_parsing",
+      "status": "pass",
+      "detail": "Every split parsed: text/label line counts match and all labels are valid.",
+      "data": {}
+    },
+    {
+      "name": "split_sizes",
+      "status": "pass",
+      "detail": "Split sizes match the published sizes: {'train': 45615, 'val': 2000, 'test': 12284}",
+      "data": {
+        "sizes": {
+          "train": 45615,
+          "val": 2000,
+          "test": 12284
+        }
+      }
+    },
+    {
+      "name": "class_distribution",
+      "status": "info",
+      "detail": "Label counts per split.",
+      "data": {
+        "train": {
+          "negative": {
+            "count": 7093,
+            "proportion": 0.1555
+          },
+          "neutral": {
+            "count": 20673,
+            "proportion": 0.4532
+          },
+          "positive": {
+            "count": 17849,
+            "proportion": 0.3913
+          }
+        },
+        "val": {
+          "negative": {
+            "count": 312,
+            "proportion": 0.156
+          },
+          "neutral": {
+            "count": 869,
+            "proportion": 0.4345
+          },
+          "positive": {
+            "count": 819,
+            "proportion": 0.4095
+          }
+        },
+        "test": {
+          "negative": {
+            "count": 3972,
+            "proportion": 0.3233
+          },
+          "neutral": {
+            "count": 5937,
+            "proportion": 0.4833
+          },
+          "positive": {
+            "count": 2375,
+            "proportion": 0.1933
+          }
+        }
+      }
+    },
+    {
+      "name": "empty_texts",
+      "status": "pass",
+      "detail": "Empty or whitespace-only texts per split: {'train': 0, 'val': 0, 'test': 0}",
+      "data": {
+        "counts": {
+          "train": 0,
+          "val": 0,
+          "test": 0
+        }
+      }
+    },
+    {
+      "name": "hidden_line_breaks",
+      "status": "info",
+      "detail": "Texts containing Unicode line/paragraph separators (handled by '\\n'-only line reading).",
+      "data": {
+        "counts": {
+          "train": 0,
+          "val": 0,
+          "test": 0
+        }
+      }
+    },
+    {
+      "name": "text_length_chars",
+      "status": "info",
+      "detail": "Character length per split.",
+      "data": {
+        "train": {
+          "min": 11,
+          "median": 114.0,
+          "mean": 107.96,
+          "p95": 142.0,
+          "max": 201
+        },
+        "val": {
+          "min": 29,
+          "median": 114.0,
+          "mean": 108.57,
+          "p95": 142.0,
+          "max": 171
+        },
+        "test": {
+          "min": 7,
+          "median": 96.0,
+          "mean": 92.36,
+          "p95": 136.0,
+          "max": 142
+        }
+      }
+    },
+    {
+      "name": "duplicates_within_split",
+      "status": "warn",
+      "detail": "Duplicate texts inside each split (extra copies beyond the first).",
+      "data": {
+        "train": {
+          "exact_duplicate_rows": 28,
+          "normalised_duplicate_rows": 30,
+          "duplicate_groups_with_conflicting_labels": 3
+        },
+        "val": {
+          "exact_duplicate_rows": 0,
+          "normalised_duplicate_rows": 0,
+          "duplicate_groups_with_conflicting_labels": 0
+        },
+        "test": {
+          "exact_duplicate_rows": 0,
+          "normalised_duplicate_rows": 4,
+          "duplicate_groups_with_conflicting_labels": 3
+        }
+      }
+    },
+    {
+      "name": "cross_split_overlap",
+      "status": "pass",
+      "detail": "Distinct texts shared between splits (potential train/test leakage).",
+      "data": {
+        "train&val": {
+          "exact_shared_texts": 0,
+          "normalised_shared_texts": 0
+        },
+        "train&test": {
+          "exact_shared_texts": 0,
+          "normalised_shared_texts": 0
+        },
+        "val&test": {
+          "exact_shared_texts": 0,
+          "normalised_shared_texts": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "commentscope"
+version = "0.1.0"
+description = "Sentiment analysis of YouTube comments with reproducible NLP and machine learning."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [{ name = "Abhinav Sinha" }]
+# Loose lower bounds for installability; exact tested versions live in
+# requirements.txt (direct deps) and requirements-lock.txt (full environment).
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pyarrow>=15",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "joblib>=1.4",
+    "nltk>=3.9",
+    "vaderSentiment>=3.3.2",
+    "emoji>=2.12",
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+    "pyyaml>=6.0",
+    "requests>=2.32",
+    "python-dotenv>=1.0",
+    "google-api-python-client>=2.130",
+    "streamlit>=1.40",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jupyter>=1.1", "ipykernel>=6.29"]
+
+[project.scripts]
+commentscope-download = "commentscope.data.download:main"
+commentscope-validate = "commentscope.data.validate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "network: test needs internet access (deselect with -m 'not network')",
+    "data: test needs the downloaded TweetEval files in data/raw",
+]

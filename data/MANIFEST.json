@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "datasets": {
+    "tweeteval_sentiment": {
+      "name": "tweeteval_sentiment",
+      "description": "TweetEval sentiment subset (SemEval-2017 Task 4A, English tweets), three classes with official train/validation/test splits.",
+      "source_repo": "https://github.com/cardiffnlp/tweeteval",
+      "commit": "4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66",
+      "last_data_commit": "3eb5e91dd5070b5a5931df4e70cbab5978e3c50c",
+      "local_dir": "data/raw/tweeteval_sentiment",
+      "license": {
+        "summary": "Unresolved. The TweetEval README states the benchmark is released without restrictions but individual tasks may carry restrictions and Twitter terms apply. The Hugging Face card header says \"unknown\"; its licensing section lists the sentiment subset as Creative Commons Attribution 3.0 Unported.",
+        "sources": [
+          "https://github.com/cardiffnlp/tweeteval#license",
+          "https://huggingface.co/datasets/cardiffnlp/tweet_eval"
+        ],
+        "redistribution": "Do not commit or redistribute raw data; download with the provided script."
+      },
+      "citations": [
+        "Barbieri, F., Camacho-Collados, J., Espinosa-Anke, L., Neves, L. (2020). TweetEval: Unified Benchmark and Comparative Evaluation for Tweet Classification. Findings of EMNLP 2020. arXiv:2010.12421.",
+        "Rosenthal, S., Farra, N., Nakov, P. (2017). SemEval-2017 Task 4: Sentiment Analysis in Twitter. Proceedings of SemEval-2017, pp. 502-518."
+      ],
+      "label_mapping": {
+        "0": "negative",
+        "1": "neutral",
+        "2": "positive"
+      },
+      "files": {
+        "mapping.txt": {
+          "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/sentiment/mapping.txt",
+          "sha256": "c0572796fbe261d8ea5fd16c5061076fbba49bc69fc865d6abccaf60daacee24",
+          "bytes": 32,
+          "lines": 3,
+          "downloaded_at": "2026-12-04T09:36:45+00:00"
+        },
+        "train_text.txt": {
+          "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/sentiment/train_text.txt",
+          "sha256": "368f01052ea6fd8ffc408a2a2e6ac9669e31542581a0396ef16591ea26eb98a6",
+          "bytes": 4970029,
+          "lines": 45615,
+          "downloaded_at": "2026-12-04T09:36:46+00:00"
+        },
+        "train_labels.txt": {
+          "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/sentiment/train_labels.txt",
+          "sha256": "122bfb1732fb6995b0e5c5f726c0ba457c469c3b6e60513007ce5037f23e65d4",
+          "bytes": 91230,
+          "lines": 45615,
+          "downloaded_at": "2026-12-04T09:36:47+00:00"
+        },
+        "val_text.txt": {
+          "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/sentiment/val_text.txt",
+          "sha256": "e5b021e6fc45064c260b09814b803d8f56cada519c4d952d72f43d48a350a964",
+          "bytes": 219137,
+          "lines": 2000,
+          "downloaded_at": "2026-12-04T09:36:47+00:00"
+        },
+        "val_labels.txt": {
+          "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/sentiment/val_labels.txt",
+          "sha256": "b4566926c72e2e4e2916c864def94e76c4cdde52446af2c7ba4fc2006e057e51",
+          "bytes": 4000,
+          "lines": 2000,
+          "downloaded_at": "2026-12-04T09:36:48+00:00"
+        },
+        "test_text.txt": {
+          "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/sentiment/test_text.txt",
+          "sha256": "09a93a55c63fd93f97485ef7302889d7edb4091cd49733aa37da094f0bfa0675",
+          "bytes": 1156877,
+          "lines": 12284,
+          "downloaded_at": "2026-12-04T09:36:49+00:00"
+        },
+        "test_labels.txt": {
+          "url": "https://raw.githubusercontent.com/cardiffnlp/tweeteval/4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66/datasets/sentiment/test_labels.txt",
+          "sha256": "6afb4afe9374d1f983bcf9a7c79b108d0f37fdf020a83f30488309bed215db9d",
+          "bytes": 24568,
+          "lines": 12284,
+          "downloaded_at": "2026-12-04T09:36:50+00:00"
+        }
+      },
+      "recorded_by": {
+        "python": "3.14.7",
+        "implementation": "CPython",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "packages": {
+          "commentscope": "0.1.0",
+          "numpy": "2.5.5",
+          "pandas": "3.1.2",
+          "scikit-learn": "1.9.1",
+          "scipy": "1.18.1",
+          "nltk": "3.10.4",
+          "vaderSentiment": "3.3.2",
+          "emoji": "2.16.0",
+          "requests": "2.34.2",
+          "google-api-python-client": "2.203.0",
+          "streamlit": "1.68.0"
+        },
+        "git": {
+          "commit": "c625b36de6876b2423f52d63c9162dcf93a1b5fb",
+          "branch": "feature/phase0-1-foundation-data",
+          "dirty": true
+        }
+      },
+      "recorded_at": "2026-12-04T09:36:50+00:00"
+    }
+  }
+}
